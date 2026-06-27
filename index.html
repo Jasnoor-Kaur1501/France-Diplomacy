@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>France — UNHRC MUN Kit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #2a2a2a;
+    --border2: #333;
+    --text: #e8e8e8;
+    --muted: #666;
+    --accent: #c9a84c;
+    --accent-dim: rgba(201,168,76,0.12);
+    --accent-dim2: rgba(201,168,76,0.07);
+    --red: #e05c5c;
+    --red-dim: rgba(224,92,92,0.1);
+    --green: #5cb85c;
+    --green-dim: rgba(92,184,92,0.1);
+    --blue: #5c9be0;
+    --blue-dim: rgba(92,155,224,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+    gap: 1rem;
+  }
+  .header-left { display: flex; align-items: center; gap: 1rem; }
+  .flag {
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+  .header-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .badge-fr {
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--accent-dim);
+    color: var(--accent);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* LAYOUT */
+  .layout { display: flex; height: calc(100vh - 61px); }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 0.75rem 0;
+  }
+  .sidebar-group-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.6rem 1rem 0.3rem;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    font-size: 13px;
+    color: #999;
+    cursor: pointer;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-item:hover { color: var(--text); background: var(--surface); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-dim2); }
+  .nav-icon { font-size: 14px; width: 18px; text-align: center; }
+
+  /* CONTENT */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 1.25rem;
+  }
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .section-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .timer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border-radius: 20px;
+    padding: 2px 9px;
+    margin-bottom: 0.75rem;
+  }
+  .speech-text {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #bbb;
+    white-space: pre-wrap;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 6px;
+    border: 1px solid var(--border2);
+    background: var(--surface2);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .copy-btn:hover { color: var(--text); border-color: #555; }
+
+  /* TABLES */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left;
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    color: #bbb;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .tag-country { background: var(--blue-dim); color: var(--blue); }
+  .tag-chit { background: var(--accent-dim); color: var(--accent); }
+  .tag-verbal { background: var(--green-dim); color: var(--green); }
+  .tag-hard { background: var(--red-dim); color: var(--red); }
+  .tag-med { background: var(--accent-dim); color: var(--accent); }
+  .tag-soft { background: var(--green-dim); color: var(--green); }
+
+  /* DIVIDER */
+  .divider {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding: 0.9rem 0 0.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* CHITS */
+  .chit {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .chit-head {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+  .chit-body { font-size: 13px; line-height: 1.75; color: #bbb; }
+
+  /* WORKING PAPER */
+  .wp-clause {
+    padding: 8px 12px;
+    border-left: 3px solid var(--border2);
+    margin: 6px 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #bbb;
+  }
+  .wp-clause.pp { border-color: var(--accent); }
+  .wp-clause.op { border-color: var(--green); }
+  .wp-clause strong { color: var(--text); font-weight: 600; }
+
+  /* TREATIES */
+  .treaty {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.875rem;
+    background: var(--surface);
+  }
+  .treaty-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+  .treaty-parties { font-size: 12px; color: var(--accent); font-weight: 500; margin-bottom: 0.5rem; }
+  .treaty-body { font-size: 13px; color: #bbb; line-height: 1.7; }
+
+  /* HISTORY / QA */
+  .block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1rem;
+    background: var(--surface);
+  }
+  .block-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.25rem; }
+  .block-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 0.7rem; }
+  .block-body { font-size: 13px; line-height: 1.8; color: #bbb; }
+  .block-body p { margin-bottom: 0.65rem; }
+  .block-body p:last-child { margin-bottom: 0; }
+
+  .qa { border-bottom: 1px solid var(--border); padding: 0.9rem 0; }
+  .qa:last-child { border-bottom: none; }
+  .qa-from { font-size: 11px; color: var(--muted); margin-bottom: 0.3rem; }
+  .qa-q { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+  .qa-a { font-size: 13px; line-height: 1.78; color: #bbb; }
+
+  /* HIDDEN */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* MOBILE */
+  @media (max-width: 680px) {
+    .sidebar { display: none; }
+    .mobile-nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .mob-tab {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      font-size: 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border2);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .mob-tab.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+    .layout { height: auto; flex-direction: column; }
+    .content { padding: 1rem; }
+    .header-title { font-size: 0.95rem; }
+  }
+  @media (min-width: 681px) {
+    .mobile-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <span class="flag">🇫🇷</span>
+    <div>
+      <div class="header-title">France — UNHRC MUN Kit</div>
+      <div class="header-sub">Sectarian Policies · Religious Discrimination · Displaced Minorities</div>
+    </div>
+  </div>
+  <span class="badge-fr">UNA-USA ROP</span>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mob-tab active" onclick="switchPage('gsl', this)">GSL</button>
+  <button class="mob-tab" onclick="switchPage('motions', this)">Motions</button>
+  <button class="mob-tab" onclick="switchPage('solmod', this)">Sol Mod</button>
+  <button class="mob-tab" onclick="switchPage('poi6', this)">POIs M6</button>
+  <button class="mob-tab" onclick="switchPage('poi9', this)">POIs M9</button>
+  <button class="mob-tab" onclick="switchPage('chairchits', this)">Chair Chits</button>
+  <button class="mob-tab" onclick="switchPage('wp', this)">Working Paper</button>
+  <button class="mob-tab" onclick="switchPage('treaties', this)">Treaties</button>
+  <button class="mob-tab" onclick="switchPage('history', this)">History</button>
+  <button class="mob-tab" onclick="switchPage('incoming', this)">Incoming Qs</button>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-group-label">Speeches</div>
+    <div class="nav-item active" onclick="switchPage('gsl', this)" data-page="gsl"><span class="nav-icon">🎙</span> GSL</div>
+    <div class="nav-item" onclick="switchPage('motions', this)" data-page="motions"><span class="nav-icon">📢</span> Motion Speeches</div>
+    <div class="nav-item" onclick="switchPage('solmod', this)" data-page="solmod"><span class="nav-icon">💡</span> Sol Mod</div>
+
+    <div class="sidebar-group-label">Floor Strategy</div>
+    <div class="nav-item" onclick="switchPage('poi6', this)" data-page="poi6"><span class="nav-icon">❓</span> POIs — Motion 6</div>
+    <div class="nav-item" onclick="switchPage('poi9', this)" data-page="poi9"><span class="nav-icon">❓</span> POIs — Motion 9</div>
+    <div class="nav-item" onclick="switchPage('chairchits', this)" data-page="chairchits"><span class="nav-icon">📝</span> Chair Chits</div>
+
+    <div class="sidebar-group-label">Documents</div>
+    <div class="nav-item" onclick="switchPage('wp', this)" data-page="wp"><span class="nav-icon">📄</span> Working Paper</div>
+    <div class="nav-item" onclick="switchPage('treaties', this)" data-page="treaties"><span class="nav-icon">🤝</span> Treaties</div>
+
+    <div class="sidebar-group-label">Prep</div>
+    <div class="nav-item" onclick="switchPage('history', this)" data-page="history"><span class="nav-icon">📚</span> Historical Context</div>
+    <div class="nav-item" onclick="switchPage('incoming', this)" data-page="incoming"><span class="nav-icon">🛡</span> Incoming Questions</div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- GSL -->
+    <div id="page-gsl" class="page active">
+      <div class="section-header">
+        <div class="section-eyebrow">General Speakers List</div>
+        <div class="section-title">GSL Speeches</div>
+        <div class="section-desc">Two speeches — opening and substantive. Deliver Speech 1 early to establish France's frame. Speech 2 after you've heard the room.</div>
+      </div>
+
+      <div class="card">
+        <button class="copy-btn" onclick="copyEl('gsl1txt', this)">Copy</button>
+        <div class="card-label">GSL Speech 1 — Opening</div>
+        <div class="card-title">Setting the terms</div>
+        <div class="timer-chip">⏱ 90 seconds</div>
+        <div class="speech-text" id="gsl1txt">Honourable Chair, distinguished delegates —
+
+The French Republic rises today not to introduce this agenda, but to name what sits beneath it: the deliberate, calculated weaponisation of religious identity by states that have found persecution more useful than governance.
+
+What we are examining is not a theological dispute. It is not ancient hatred made inevitable by geography. It is policy. In Myanmar, a 1982 citizenship law rendered an entire population stateless overnight — not by accident, but by design. In Pakistan, blasphemy statutes introduced under a military dictatorship are deployed almost exclusively against Ahmadi and Christian minorities in property disputes that have nothing to do with blasphemy. In the Eastern Province of Saudi Arabia, the suppression of Shia communities is not religious conservatism — it is resource management over the country's oil wealth.
+
+France has drawn this map before. The Wars of Religion between 1562 and 1598 killed one in ten of our population. The Edict of Nantes was the first time a European state codified religious minority protection in law. Louis XIV revoked it in 1685. Two hundred thousand Huguenots fled. We do not cite this history to claim martyrdom. We cite it because we understand — with the specificity of experience — what follows when states choose identity as a mechanism of control.
+
+Laïcité is not indifference to religion. It is the institutional memory of that lesson.
+
+France is here to build something enforceable. Not aspirational — enforceable. We look forward to this committee's work.</div>
+      </div>
+
+      <div class="card">
+        <button class="copy-btn" onclick="copyEl('gsl2txt', this)">Copy</button>
+        <div class="card-label">GSL Speech 2 — Substantive</div>
+        <div class="card-title">Three things this committee must deliver</div>
+        <div class="timer-chip">⏱ 90 seconds</div>
+        <div class="speech-text" id="gsl2txt">Honourable Chair —
+
+France has listened carefully and wishes to speak with precision about what effective action actually requires — because ambition without architecture is just rhetoric.
+
+Three things.
+
+First, accountability. The gap between documented atrocity and institutional consequence is where persecution survives. States that deploy discriminatory citizenship regimes, that criminalise religious conversion, that use blasphemy law as a political instrument — they persist because the cost is low. France supports a dedicated Special Rapporteur mandate with country-visit authority, mandatory state reporting under OHCHR, and a structured dialogue mechanism before any sanctions consideration. Accountability with process. Not punitive. Unavoidable.
+
+Second, protection architecture that matches the actual shape of the problem. Displaced religious minorities are disproportionately stateless — not merely displaced. The 1951 Convention was not designed for structural persecution built over decades of administrative erasure. We need legal personhood provisions and a burden-sharing protocol that distributes resettlement obligations proportionally. Bangladesh has hosted over a million Rohingya with negligible international support for eight years. That is not a refugee system. That is abandonment.
+
+Third, prevention upstream. No framework that ignores the machinery producing displacement — exclusionary curricula, state-adjacent digital incitement, the erasure of minority histories from public life — can claim to be serious. France's working paper addresses all three.
+
+These are not aspirational positions. They are draft clauses. France is ready to negotiate every one of them.
+
+The chair is thanked.</div>
+      </div>
+    </div>
+
+    <!-- MOTIONS -->
+    <div id="page-motions" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Motion Speeches</div>
+        <div class="section-title">Motion 6 & Motion 9</div>
+        <div class="section-desc">Each speech argues for the motion AND previews your working paper positions simultaneously.</div>
+      </div>
+
+      <div class="card">
+        <button class="copy-btn" onclick="copyEl('m6txt', this)">Copy</button>
+        <div class="card-label">Motion 6 — Moderated Caucus</div>
+        <div class="card-title">Interfaith dialogue & inclusive governance</div>
+        <div class="timer-chip">⏱ 90 seconds</div>
+        <div class="speech-text" id="m6txt">Honourable Chair —
+
+France moves for this caucus because the conversation happening in open session is addressing the symptoms of sectarian violence without touching the conditions that make it lose its political utility.
+
+Consider what the evidence actually shows. Rwanda after 1994 made a deliberate state choice to dismantle ethnic and religious markers from civic identity — rewriting curricula, removing ethnicity from national identity documents, investing in a shared national narrative. The result is not without critique, but mass identity-based violence receded. Northern Ireland's Good Friday Agreement gave religious leaders formal roles in a peace architecture precisely because they held community trust that political institutions had destroyed. The Nahdlatul Ulama in Indonesia — the world's largest Muslim organisation — has sustained a formal, institutionalised relationship with Christian, Hindu and Buddhist communities for decades, and Indonesia remains the most credible example of a Muslim-majority democracy that has constitutionalised religious pluralism.
+
+These are not utopian examples. They are operational precedents. What they share is this: religious leadership was brought inside governance structures rather than treated as a threat to them. When that happens, the incentive to radicalise diminishes because the pathway to legitimate influence exists.
+
+France is not proposing dialogue for its own sake. Dialogue without institutional grounding is a press release. This caucus will examine specific mechanisms — interfaith advisory councils with formal legislative observer status, inclusive curriculum reform, early-warning community networks — and it will examine them as policy instruments, not gestures.
+
+The chair is thanked.</div>
+      </div>
+
+      <div class="card">
+        <button class="copy-btn" onclick="copyEl('m9txt', this)">Copy</button>
+        <div class="card-label">Motion 9 — Moderated Caucus</div>
+        <div class="card-title">Digital incitement & impact on women and children</div>
+        <div class="timer-chip">⏱ 90 seconds</div>
+        <div class="speech-text" id="m9txt">Honourable Chair —
+
+There is a persistent misconception in human rights discourse that digital incitement is a wealthy-country problem because it requires technology. The data says something different.
+
+The UN Fact-Finding Mission on Myanmar identified Facebook's role in spreading anti-Rohingya hatred as — and I am being precise here — a determining factor in the genocide. Internal Facebook research leaked in 2021 confirmed the company knew its recommendation algorithm was amplifying coordinated anti-Rohingya content and did not act, because Myanmar was not a commercially significant market. A genocide was accelerated because a platform made a cost-benefit calculation and chose profit. That is the accountability gap France intends to close.
+
+And the communities most affected are disproportionately women and girls. This is not incidental — it is structural. When a state or non-state actor targets a minority community, women within that community face compounded persecution: for their religious identity, and for their gender. The Tatmadaw's sexual violence against Rohingya women was documented in granular detail by the same fact-finding mission. Yazidi women were enslaved and sold in a market structure organised and publicised online. Uyghur women who have spoken publicly from diaspora communities face harassment campaigns combining religious targeting with gender-based abuse — rape threats, doxxing, coordinated silencing.
+
+You cannot design a digital incitement framework that is gender-blind and expect it to work. France's position is that this caucus must produce platform liability standards, cross-border enforcement protocols, and gender-responsive protection mechanisms — not separately, but as a single integrated framework.
+
+The chair is thanked.</div>
+      </div>
+    </div>
+
+    <!-- SOL MOD -->
+    <div id="page-solmod" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Solution-Oriented Moderated Caucus</div>
+        <div class="section-title">Sol Mod Speeches</div>
+        <div class="section-desc">90-second version if you're moving the motion. 60-second version if you're speaking during someone else's sol mod.</div>
+      </div>
+
+      <div class="card">
+        <button class="copy-btn" onclick="copyEl('sm90txt', this)">Copy</button>
+        <div class="card-label">Sol Mod — Full Version</div>
+        <div class="card-title">Educational reform & community awareness</div>
+        <div class="timer-chip">⏱ 90 seconds</div>
+        <div class="speech-text" id="sm90txt">Honourable Chair —
+
+France speaks to what is both the least glamorous and the most durable instrument available to this committee: education.
+
+Every state in this room has ratified conventions committing to non-discriminatory, inclusive education. The gap between that ratification and implementation is where the next generation of sectarian violence is currently being formed — in classrooms where minority histories are absent, in textbooks where religious communities are defined only by their conflicts with the majority, in teacher training programmes that have never addressed religious literacy.
+
+South Africa's post-apartheid curriculum reform is the most documented example of a state deliberately using education to reconstruct civic identity after systematic persecution. The Truth and Reconciliation Commission's emphasis on narrative reclamation — giving historically erased communities the right to have their stories told in public institutions — is not just symbolic. It is structurally preventative. Communities that see their history acknowledged in state institutions have measurably lower recruitment rates into extremist movements.
+
+France is proposing three things from this sol mod. A model curriculum framework for inclusive religious history education, developed with input from South Africa, Indonesia and Kenya as operational precedents, submitted to OHCHR for voluntary adoption. Minimum co-design standards for government awareness programmes — meaning communities are architects, not audiences. And a multilateral peer-learning mechanism with independent evaluation against agreed minority rights benchmarks.
+
+Not consultation theatre. Measurable deliverables.
+
+The chair is thanked.</div>
+      </div>
+
+      <div class="card">
+        <button class="copy-btn" onclick="copyEl('sm60txt', this)">Copy</button>
+        <div class="card-label">Sol Mod — Short Version</div>
+        <div class="card-title">Educational reform & community awareness</div>
+        <div class="timer-chip">⏱ 60 seconds</div>
+        <div class="speech-text" id="sm60txt">Honourable Chair —
+
+States that omit minority histories from national curricula are not being neutral. They are making a political choice — and that choice produces the next cohort of actors who view minority communities as Other, as threat, as legitimate target.
+
+South Africa rebuilt civic identity through education after apartheid. Rwanda dismantled ethnic markers from school curricula and from national identity documents. These are not coincidences. They are decisions.
+
+France's proposal from this sol mod is specific: a model inclusive curriculum framework developed with non-Western precedents as its foundation — not imposed from Paris, built with Pretoria, Jakarta, and Nairobi. Minimum co-design standards for awareness programmes so communities are involved in building them. And peer-review with independent benchmarking so we can tell what is actually working.
+
+Measurable. Achievable. Overdue.
+
+The chair is thanked.</div>
+      </div>
+    </div>
+
+    <!-- POIs MOTION 6 -->
+    <div id="page-poi6" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Points of Information</div>
+        <div class="section-title">Motion 6 — POIs</div>
+        <div class="section-desc">Interfaith dialogue & inclusive governance. 🎤 = raise your placard when they yield &nbsp;|&nbsp; 📝 = write on paper, pass to that delegation directly.</div>
+      </div>
+
+      <div class="divider"><span class="tag tag-verbal">🎤 Verbal</span> 15 POIs</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:110px">Country</th><th>Question</th><th style="width:180px">Why / When to use</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag tag-country">USA</span></td><td>"Does the United States recognise any binding obligation to fund interfaith governance infrastructure in states receiving US foreign aid — and if not, on what legal basis does it distinguish development assistance from human rights compliance?"</td><td>Forces them to commit resources or expose the gap between their aid conditions and rights obligations</td></tr>
+            <tr><td><span class="tag tag-country">China</span></td><td>"China has spoken of social harmony — can the delegation explain how the demolition of mosques and the criminalisation of Arabic-language education in Xinjiang is consistent with the interfaith governance model China is apparently endorsing?"</td><td>Use only if they speak on inclusive governance — direct contradiction between speech and documented policy</td></tr>
+            <tr><td><span class="tag tag-country">Germany</span></td><td>"Germany's domestic interfaith council model has operated since the mid-2000s — would Germany support a UNHRC recommendation that member states establish formal legislative observer status for interfaith bodies as a minimum governance standard?"</td><td>Germany is likely aligned — secures a public commitment from them on the record</td></tr>
+            <tr><td><span class="tag tag-country">India</span></td><td>"Given that India's Citizenship Amendment Act explicitly excludes Muslim minorities from its protection while including all other religious groups, does India's delegation consider this consistent with inclusive governance — and if so, on what definition of that term?"</td><td>The CAA is your sharpest specific instrument against India on this motion — they cannot avoid it</td></tr>
+            <tr><td><span class="tag tag-country">Iran</span></td><td>"Iran has spoken about community cohesion — can the delegation confirm whether the Baha'i community, which is denied the right to higher education and to register as a legal religious body in Iran, would be included in Iran's vision of interfaith dialogue?"</td><td>Exhaustively documented, Iran has no clean answer — deploy when Iran speaks on minority protection</td></tr>
+            <tr><td><span class="tag tag-country">Russia</span></td><td>"Russia designated Jehovah's Witnesses as an extremist organisation in 2017 and criminalised their peaceful worship — does Russia's delegation consider the arrest of people for reading scripture to be compatible with the religious coexistence framework this motion proposes?"</td><td>Specific and documented — Russia cannot dispute the facts, only the framing</td></tr>
+            <tr><td><span class="tag tag-country">Myanmar</span></td><td>"Myanmar's 1982 Citizenship Law removed the Rohingya from the list of recognised ethnic groups and rendered them stateless — can the delegation explain what interfaith governance mechanisms were functioning in Myanmar at the time of the 2017 military operations, and why they failed to prevent what the UN described as genocide?"</td><td>Forces Myanmar to defend the indefensible or concede system failure — either answer helps you</td></tr>
+            <tr><td><span class="tag tag-country">Indonesia</span></td><td>"Indonesia's Pancasila framework and the Nahdlatul Ulama's interfaith work are the most credible non-Western model of institutionalised religious pluralism in the world — does Indonesia believe Pancasila's core principles can be adapted into a UNHRC-recommended minimum standard for inclusive governance?"</td><td>Elevates Indonesia and gets them to publicly advocate your working paper position — natural ally</td></tr>
+            <tr><td><span class="tag tag-country">Pakistan</span></td><td>"Pakistan's blasphemy laws have resulted in the killing of Ahmadi and Christian citizens following accusations that require no evidence to trigger arrest — does Pakistan's delegation consider this an example of state-protected interfaith coexistence, or a failure of it?"</td><td>Sharp and specific — Pakistan's blasphemy law record is documented by HRCP in exhaustive detail</td></tr>
+            <tr><td><span class="tag tag-country">Nigeria</span></td><td>"Nigeria has developed community-level interfaith peacebuilding in Plateau State that has demonstrably reduced sectarian violence — does Nigeria support elevating this model to a formal UNHRC-recommended framework for subnational interfaith governance?"</td><td>Acknowledges something real Nigeria has done — builds goodwill while advancing your position</td></tr>
+            <tr><td><span class="tag tag-country">UK</span></td><td>"The United Kingdom has a legally established relationship between the Church of England and the state — does the UK consider an established church compatible with the inclusive governance standards this motion is proposing, and if so, how does it address the exclusion that establishment implies for non-Christian communities?"</td><td>Puts UK in an interesting corner — they'll have to defend establishment or endorse your framework</td></tr>
+            <tr><td><span class="tag tag-country">Saudi Arabia</span></td><td>"Saudi Arabia's Basic Law designates the Quran and Sunnah as the constitution — does this mean Saudi Arabia's delegation rejects the premise that states have an obligation to provide institutional space for minority religious communities, or is there a version of inclusive governance Saudi Arabia finds compatible with its constitutional framework?"</td><td>Forces a real answer about the relationship between state religion and minority protection — no safe middle ground</td></tr>
+            <tr><td><span class="tag tag-country">South Africa</span></td><td>"South Africa rebuilt civic identity through deliberate constitutional and curricular reform after apartheid — does South Africa believe the TRC's model of narrative reclamation for persecuted communities is directly applicable to the religious minority contexts this committee is examining?"</td><td>Draws South Africa into your sol mod argument publicly — excellent cross-motion setup</td></tr>
+            <tr><td><span class="tag tag-country">Sweden</span></td><td>"Sweden's feminist foreign policy has prioritised minority protection and gender-responsive governance — would Sweden commit publicly to co-sponsoring operative language that establishes interfaith advisory councils as a minimum governance standard under UNHRC recommendation?"</td><td>Gets Sweden's co-sponsorship commitment on the record in open session</td></tr>
+            <tr><td><span class="tag tag-country">Vietnam</span></td><td>"Vietnam has imposed registration requirements on religious organisations that have been used to deny legal status to Montagnard Christian and Hoa Hao Buddhist communities — does Vietnam's delegation consider a state-controlled religious registration system compatible with the interfaith governance framework this motion is examining?"</td><td>Specific, documented, Vietnam rarely gets challenged directly — lands hard because they're unprepared for it</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider"><span class="tag tag-chit">📝 Chit</span> 12 POIs</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:110px">Country</th><th>Question</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag tag-chit">Canada</span></td><td>"France notes that Canada's constitutional framework explicitly protects minority religious communities through s.15 of the Charter — does Canada believe this domestic model provides the basis for a UNHRC-level minimum standard for minority protection, and would Canada support operative language to that effect?"</td></tr>
+            <tr><td><span class="tag tag-chit">Switzerland</span></td><td>"Given Switzerland's role as the host of numerous human rights treaty bodies, would Switzerland support the establishment of a permanent UNHRC advisory body on interfaith governance, seated in Geneva, with a mandate to develop and review member state compliance benchmarks?"</td></tr>
+            <tr><td><span class="tag tag-chit">Kenya</span></td><td>"Kenya's National Cohesion and Integration Commission has enforcement capacity that most comparable bodies lack — does Kenya consider the NCIC model exportable in its core structure, and would Kenya support it being referenced in a UNHRC resolution as a precedent for state-level interfaith governance?"</td></tr>
+            <tr><td><span class="tag tag-chit">New Zealand</span></td><td>"Following the Christchurch attack, New Zealand implemented community-level interfaith rapid response frameworks — does New Zealand believe these frameworks should form the basis of a UNHRC recommendation for post-incident interfaith governance protocols?"</td></tr>
+            <tr><td><span class="tag tag-chit">Australia</span></td><td>"Australia's multicultural policy framework has operated for over four decades — does Australia believe its model of state-recognised cultural and religious community organisations provides a replicable structure for states currently lacking interfaith governance mechanisms?"</td></tr>
+            <tr><td><span class="tag tag-chit">Denmark</span></td><td>"Denmark has navigated significant domestic debate around religious expression and minority integration — does Denmark believe its experience offers transferable lessons for states developing inclusive governance frameworks, and would Denmark support a peer-learning mechanism under OHCHR auspices?"</td></tr>
+            <tr><td><span class="tag tag-chit">Singapore</span></td><td>"Singapore's Maintenance of Religious Harmony Act provides a legally binding framework for interfaith relations — does Singapore's delegation view this as a model applicable beyond its specific constitutional and demographic context, and if so, which elements does Singapore consider most transferable?"</td></tr>
+            <tr><td><span class="tag tag-chit">Portugal</span></td><td>"Portugal's Law on Religious Freedom, enacted in 2001, provides one of Europe's most comprehensive minority religious protection frameworks — does Portugal believe this domestic standard should inform the minimum benchmarks this committee recommends to member states?"</td></tr>
+            <tr><td><span class="tag tag-chit">Tanzania</span></td><td>"Tanzania has historically maintained a Christian-Muslim power-sharing arrangement in its executive — does Tanzania's delegation consider formal power-sharing between religious communities a viable model for recommendation, and what conditions does Tanzania believe are necessary for it to function?"</td></tr>
+            <tr><td><span class="tag tag-chit">Thailand</span></td><td>"Thailand's treatment of its Muslim minority in the southern provinces has involved decades of military administration — does Thailand's delegation have a position on whether interfaith dialogue mechanisms could replace or complement security-led responses to minority community tensions?"</td></tr>
+            <tr><td><span class="tag tag-chit">Japan</span></td><td>"Japan has limited domestic experience with religious minority persecution but significant foreign policy engagement in Southeast Asia — does Japan believe it has an obligation to use that diplomatic leverage to advocate for interfaith governance reforms in states where minority communities face systematic exclusion?"</td></tr>
+            <tr><td><span class="tag tag-chit">Brazil</span></td><td>"Brazil's significant Afro-Brazilian religious communities, including Candomblé, have faced sustained discrimination and violence — does Brazil consider the protection of syncretic and non-mainstream religious communities within the scope of the minority protection frameworks this motion is examining?"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- POIs MOTION 9 -->
+    <div id="page-poi9" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Points of Information</div>
+        <div class="section-title">Motion 9 — POIs</div>
+        <div class="section-desc">Digital incitement & impact on women and children. 🎤 = verbal during speech &nbsp;|&nbsp; 📝 = written chit passed directly.</div>
+      </div>
+
+      <div class="divider"><span class="tag tag-verbal">🎤 Verbal</span> 15 POIs</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:110px">Country</th><th>Question</th><th style="width:180px">Why / When to use</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag tag-country">USA</span></td><td>"US-headquartered social media platforms were directly implicated by a UN investigator in accelerating the Rohingya genocide — does the United States support extraterritorial platform liability standards, and if not, is the United States content for American companies to remain unaccountable for the role their products play in incitement that produces mass displacement?"</td><td>Forces the US to take a position on tech accountability — they have no comfortable answer</td></tr>
+            <tr><td><span class="tag tag-country">Myanmar</span></td><td>"The UN Fact-Finding Mission stated explicitly that Facebook played a determining role in the Rohingya genocide — does Myanmar's delegation accept that digital platforms constitute an instrument of persecution when states fail to regulate incitement on them, and does Myanmar accept responsibility for its failure to do so?"</td><td>Most devastating POI in the room on this motion — use it, say it slowly</td></tr>
+            <tr><td><span class="tag tag-country">Germany</span></td><td>"Germany's NetzDG requires platforms to remove clearly illegal hate content within 24 hours — does Germany believe its domestic standard provides the basis for an international treaty obligation, and would Germany support a UNHRC working group to develop that framework?"</td><td>Germany has the strongest domestic law on this — push them to multilateral commitment publicly</td></tr>
+            <tr><td><span class="tag tag-country">India</span></td><td>"WhatsApp-linked mob violence in India has disproportionately targeted Muslim minorities, with documented cases in Jharkhand, Rajasthan and Uttar Pradesh — what legislative steps has India taken to establish platform liability for incitement that directly results in physical violence against minority communities?"</td><td>Specific, geographic, documented — India cannot dispute the events, only the framing</td></tr>
+            <tr><td><span class="tag tag-country">China</span></td><td>"China operates the world's most sophisticated digital monitoring infrastructure — can the delegation confirm whether this infrastructure has ever been used to identify and prosecute individuals inciting violence against the Uyghur community, or is it deployed exclusively for monitoring that community?"</td><td>Forces China to admit the infrastructure is used for surveillance not protection — no safe answer</td></tr>
+            <tr><td><span class="tag tag-country">Russia</span></td><td>"Russia has enacted extensive internet control legislation — yet documented incitement against Jewish and Muslim communities persists on VKontakte and state-adjacent platforms — does Russia's delegation have a position on why its internet controls appear to target political dissent more effectively than religious hate speech?"</td><td>Exposes Russian digital governance as selective rather than protective — factually hard to refute</td></tr>
+            <tr><td><span class="tag tag-country">Iran</span></td><td>"Iran uses digital surveillance to identify and arrest members of minority religious communities including Baha'i, Christian converts and Kurdish Muslims — does Iran's delegation consider the deployment of state digital infrastructure against citizens on the basis of religious identity to constitute a human rights violation under the ICCPR, which Iran has ratified?"</td><td>Iran ratified the ICCPR — this is a direct legal accountability question they cannot sidestep</td></tr>
+            <tr><td><span class="tag tag-country">Nigeria</span></td><td>"Social media platforms have been used to coordinate violence against Christian communities in Nigeria's Middle Belt, with documented cases where Facebook groups organised attacks hours before they occurred — has Nigeria taken any steps toward platform liability legislation, and would Nigeria support international minimum standards?"</td><td>Nigeria is a victim state here — frame as support not attack, they may publicly endorse your position</td></tr>
+            <tr><td><span class="tag tag-country">UK</span></td><td>"The UK's Online Safety Act represents one of the most comprehensive domestic digital governance frameworks enacted — does the UK believe its approach to platform duty of care can serve as the foundation for an international treaty standard on digital incitement targeting religious minorities?"</td><td>UK has real credibility on this — use it to push a multilateral commitment from a likely ally</td></tr>
+            <tr><td><span class="tag tag-country">Afghanistan</span></td><td>"Under the current Taliban administration, digital monitoring has been used to identify religious minorities, including Shia Hazaras, Sikhs, and Christians, for targeted persecution — does Afghanistan's delegation consider this consistent with its obligations as a UNHRC member?"</td><td>Direct accountability — use if they speak, especially if they try to claim protective framing</td></tr>
+            <tr><td><span class="tag tag-country">Vietnam</span></td><td>"Vietnam has used digital surveillance to monitor and restrict the online activity of minority religious communities including Montagnard Christians and Hoa Hao Buddhists — does Vietnam's delegation see a distinction between state digital monitoring that protects minorities and monitoring that persecutes them, and which category does Vietnam's own practice fall under?"</td><td>Puts Vietnam in a corner — they have to either defend it or concede a violation</td></tr>
+            <tr><td><span class="tag tag-country">Indonesia</span></td><td>"Indonesia has seen significant digital incitement against Christian communities in Aceh and against Ahmadi communities nationally — does Indonesia believe its domestic Pancasila framework provides adequate legal basis to hold platforms accountable, or does Indonesia see a gap that international standards could fill?"</td><td>Frames Indonesia as sophisticated enough to engage with the gap — builds alliance naturally</td></tr>
+            <tr><td><span class="tag tag-country">South Korea</span></td><td>"South Korea has some of the world's most advanced digital governance infrastructure — would South Korea consider co-sponsoring an international digital hate speech monitoring protocol specifically targeting content that incites violence against religious minorities in local languages, addressing the moderation gap that made Myanmar possible?"</td><td>The Myanmar-local-language angle is South Korea's strongest incentive — they care about ASEAN regional stability</td></tr>
+            <tr><td><span class="tag tag-country">Saudi Arabia</span></td><td>"Saudi state media and religious institutions have historically produced content characterising non-Sunni communities in ways independent researchers have linked to incitement — does Saudi Arabia's delegation have a position on whether state-produced religious content should be subject to the same platform accountability standards as user-generated content?"</td><td>Extends accountability frame to state actors not just platforms — Saudi Arabia has no clean answer</td></tr>
+            <tr><td><span class="tag tag-country">Israel</span></td><td>"Israeli digital surveillance technology has been sold to governments that have used it to monitor and persecute minority religious communities — does Israel's delegation believe states that export surveillance infrastructure bear any responsibility for how it is subsequently used against religious minorities?"</td><td>Supply chain accountability — documented, legitimate, and Israel will struggle to deflect it cleanly</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="divider"><span class="tag tag-chit">📝 Chit</span> 12 POIs</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:110px">Country</th><th>Question</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag tag-chit">Canada</span></td><td>"Canada's intersectional rights framework under the Charter explicitly addresses compounded discrimination — does Canada believe the intersection of religious identity and gender in the persecution of minority women provides grounds for a dedicated international protection standard, and would Canada support operative language to that effect?"</td></tr>
+            <tr><td><span class="tag tag-chit">Sweden</span></td><td>"Sweden's feminist foreign policy has specifically addressed digital gender-based violence — does Sweden believe a gender-responsive digital hate speech framework, one that accounts for the compounded targeting of women from minority religious communities, falls within Sweden's foreign policy mandate, and would Sweden support it being embedded in this resolution?"</td></tr>
+            <tr><td><span class="tag tag-chit">Australia</span></td><td>"Australia's eSafety Commissioner model gives a government body direct enforcement authority over online platforms — does Australia believe a UNHRC-mandated equivalent, focused specifically on religious minority incitement, would be operationally viable, and would Australia co-sponsor such a mechanism?"</td></tr>
+            <tr><td><span class="tag tag-chit">New Zealand</span></td><td>"The Christchurch Call covers terrorist and violent extremist content — does New Zealand see a gap between that standard and content that incites communal violence against religious minorities without meeting the terrorism threshold, and would New Zealand support extending the Call's framework to cover that gap?"</td></tr>
+            <tr><td><span class="tag tag-chit">Switzerland</span></td><td>"Switzerland hosts the UN Human Rights Council and multiple treaty bodies — does Switzerland support the establishment of a Geneva-based independent digital monitoring body with a mandate to track online incitement targeting religious minorities and report annually to the UNHRC?"</td></tr>
+            <tr><td><span class="tag tag-chit">Singapore</span></td><td>"Singapore has prosecuted individuals under the Sedition Act for online content targeting religious communities — does Singapore believe domestic prosecution is a sufficient mechanism or does Singapore see a need for cross-border enforcement standards to address incitement that originates in one jurisdiction and causes harm in another?"</td></tr>
+            <tr><td><span class="tag tag-chit">Japan</span></td><td>"Japan has significant experience with platform regulation through its Provider Liability Act — does Japan believe this domestic framework, which places disclosure obligations on platforms regarding harmful content, could inform an international standard for religious incitement specifically?"</td></tr>
+            <tr><td><span class="tag tag-chit">Brazil</span></td><td>"Brazil's Marco Civil da Internet was one of the first national frameworks to address platform responsibility for user-generated content — does Brazil consider its model applicable to religious hate speech specifically, and would Brazil support a multilateral protocol modelled on Marco Civil's liability structure?"</td></tr>
+            <tr><td><span class="tag tag-chit">Tanzania</span></td><td>"Tanzania has experienced episodes of online incitement directed at both Christian and Muslim communities — does Tanzania's delegation believe cross-border enforcement mechanisms would have materially reduced the impact of that incitement, and would Tanzania support mandatory platform cooperation with national authorities in such cases?"</td></tr>
+            <tr><td><span class="tag tag-chit">Thailand</span></td><td>"Thailand has used digital surveillance extensively in its southern Muslim-majority provinces — does Thailand's delegation see a distinction between security-justified digital monitoring and surveillance that produces a chilling effect on minority religious expression, and how does Thailand propose drawing that line in international standards?"</td></tr>
+            <tr><td><span class="tag tag-chit">Portugal</span></td><td>"Portugal has been a consistent advocate for CEDAW implementation — does Portugal believe CEDAW's protections are sufficiently understood to apply to women from minority religious communities who face compounded digital persecution, and would Portugal co-sponsor a preambular clause citing CEDAW in this context?"</td></tr>
+            <tr><td><span class="tag tag-chit">Qatar</span></td><td>"Qatar hosts Al Jazeera and significant regional media infrastructure — does Qatar's delegation believe regional media organisations bear responsibility for the downstream effects of content that characterises minority religious communities in ways linked to communal violence, and how does Qatar propose accountability in that context?"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CHAIR CHITS -->
+    <div id="page-chairchits" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Substantive Chits</div>
+        <div class="section-title">Chair Chits</div>
+        <div class="section-desc">These go directly to the chair only. Procedural, substantive, or strategic. Write them on slips of paper and pass through the dais runner.</div>
+      </div>
+
+      <div class="chit"><div class="chit-head">To: Chair — Procedural — Yielding</div><div class="chit-body">France requests clarification on whether delegates who have already spoken in the general speakers' list retain the right to yield their time to another delegation during the moderated caucus, or whether yielding is restricted to the chair only under this conference's ROP.</div></div>
+      <div class="chit"><div class="chit-head">To: Chair — Working Paper Submission</div><div class="chit-body">France intends to table a working paper and requests confirmation of the deadline for submission and the required formatting — specifically whether France may include a definitional clause that expands upon the 1951 Refugee Convention's definition of a refugee to cover structurally displaced persons, or whether this committee's scope restricts us to the existing UNHCR framework.</div></div>
+      <div class="chit"><div class="chit-head">To: Chair — POI Protocol</div><div class="chit-body">France requests clarification — under this conference's UNA-USA ROP, may a delegate submit a Point of Information via written chit to a delegation that has not yet yielded, to be held and delivered when they do yield, or must all POIs be submitted verbally at the moment of yielding only?</div></div>
+      <div class="chit"><div class="chit-head">To: Chair — Operative Clause Scope</div><div class="chit-body">France seeks the chair's guidance on whether operative clauses that reference the mandate of the UN Security Council — specifically relating to sanctions consideration for states in systematic violation of minority rights — are within the scope of a UNHRC resolution, or whether France should restrict recommendations to OHCHR mechanisms only.</div></div>
+      <div class="chit"><div class="chit-head">To: Chair — Motion Order</div><div class="chit-body">France notes that both Motion 6 and Motion 9 have been finalised and wishes to confirm the order in which they will be taken up and whether both will be heard in the same session or split across sessions.</div></div>
+      <div class="chit"><div class="chit-head">To: Chair — Yield Discretion</div><div class="chit-body">France requests confirmation — when France yields its remaining time to questions, does the chair recognise all raised placards and call on delegates in order, or does France as the yielding delegation have any discretion over which POI is taken first?</div></div>
+      <div class="chit"><div class="chit-head">To: Chair — Sol Mod Timing</div><div class="chit-body">France has prepared speeches of different lengths for the solution-oriented moderated caucus. France would appreciate confirmation of the exact speaking time allotted before taking the floor.</div></div>
+      <div class="chit"><div class="chit-head">To: Chair — Unmoderated Caucus</div><div class="chit-body">France moves for an unmoderated caucus of 10 minutes for the purpose of delegate consultation on working paper co-sponsorship. France is prepared to second this motion if another delegation raises it, or to raise it independently at the chair's discretion.</div></div>
+    </div>
+
+    <!-- WORKING PAPER -->
+    <div id="page-wp" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Solo Working Paper</div>
+        <div class="section-title">Draft Resolution</div>
+        <div class="section-desc">Protection of Displaced Religious Minorities and Elimination of Sectarian State Policies. Open to co-sponsors — Germany, Sweden, Canada, NZ, Switzerland, South Africa, Indonesia, Kenya, Australia.</div>
+      </div>
+      <div class="card" id="wpall">
+        <button class="copy-btn" onclick="copyEl('wpall', this)">Copy All</button>
+        <div class="divider">Sponsors</div>
+        <div class="wp-clause">France — sole sponsor, open to co-sponsors: Germany, Sweden, Canada, New Zealand, Switzerland, South Africa, Indonesia, Kenya, Australia</div>
+
+        <div class="divider">Preambular Clauses</div>
+        <div class="wp-clause pp"><strong>Recalling</strong> Article 18 of the Universal Declaration of Human Rights, which affirms the right to freedom of thought, conscience and religion, and Article 2, which prohibits discrimination on grounds of religion or belief,</div>
+        <div class="wp-clause pp"><strong>Reaffirming</strong> Article 27 of the International Covenant on Civil and Political Rights, which obliges states to ensure that persons belonging to religious minorities are not denied the right to practise their religion in community with other members of their group,</div>
+        <div class="wp-clause pp"><strong>Recognising</strong> that the use of sectarian policies by state actors as mechanisms of political authority — including discriminatory citizenship regimes, blasphemy legislation deployed selectively against minorities, state-controlled religious registration systems, and state-adjacent incitement — constitutes systematic violation of international human rights obligations voluntarily assumed by member states,</div>
+        <div class="wp-clause pp"><strong>Deeply alarmed</strong> by the finding of the UN Independent International Fact-Finding Mission on Myanmar that Facebook's algorithmic amplification of anti-Rohingya content played a determining role in the genocide of the Rohingya people, representing the first documented case of digital platform complicity in mass atrocity,</div>
+        <div class="wp-clause pp"><strong>Acknowledging</strong> that women and girls from minority religious communities face compounded persecution — targeted for their religious identity and their gender simultaneously — constituting intersectional violations cognisable under both the ICCPR and the Convention on the Elimination of All Forms of Discrimination Against Women,</div>
+        <div class="wp-clause pp"><strong>Noting with grave concern</strong> that Bangladesh has hosted over one million Rohingya refugees for more than eight years with negligible proportional burden-sharing from the international community, demonstrating the systemic failure of existing resettlement mechanisms when applied to structurally displaced religious minorities,</div>
+        <div class="wp-clause pp"><strong>Welcoming</strong> the Christchurch Call to Action, the UN Strategy and Plan of Action on Hate Speech, Indonesia's Pancasila constitutional pluralism framework, Kenya's National Cohesion and Integration Commission, and South Africa's post-apartheid curriculum reform as documented precedents for state-level religious minority protection,</div>
+        <div class="wp-clause pp"><strong>Emphasising</strong> that prevention through inclusive education and community-based awareness programmes designed with — not merely for — minority communities represents the most durable long-term mechanism available to member states,</div>
+
+        <div class="divider">Operative Clauses</div>
+        <div class="wp-clause op"><strong>1. Calls upon</strong> all member states to conduct legislative review of any blasphemy law, citizenship exclusion mechanism, or religious organisation registration requirement that functions to deny minority communities legal recognition, and to bring such legislation into compliance with ICCPR Article 18 within 24 months, with progress reported to OHCHR;</div>
+        <div class="wp-clause op"><strong>2. Urges</strong> the establishment of a dedicated UNHRC Special Rapporteur mandate on the use of sectarian policy as a state mechanism of authority, with authority to conduct country visits, receive individual communications, and publish annual reports accessible to civil society;</div>
+        <div class="wp-clause op"><strong>3. Recommends</strong> the development of a proportional burden-sharing protocol for resettlement of displaced religious minorities under UNHCR coordination, weighted by GDP, existing refugee intake capacity and geographic proximity to conflict, with annual review and public reporting;</div>
+        <div class="wp-clause op"><strong>4. Strongly encourages</strong> member states to establish constitutionally recognised interfaith advisory councils with formal observer status in national legislative proceedings, drawing on operational precedents in Indonesia, South Africa, Kenya and Northern Ireland;</div>
+        <div class="wp-clause op"><strong>5. Requests</strong> OHCHR to develop minimum standards for inclusive national curriculum frameworks that incorporate the history, culture and legal rights of minority religious communities, for voluntary adoption by 2027, developed in partnership with South Africa, Indonesia and Kenya as primary contributing precedents;</div>
+        <div class="wp-clause op"><strong>6. Demands</strong> that digital platform operators providing services in member states implement proactive content moderation in local languages capable of identifying incitement targeting religious minorities, and urges member states to establish clear legal liability frameworks for platforms that demonstrably fail to prevent incitement that precedes physical violence;</div>
+        <div class="wp-clause op"><strong>7. Encourages</strong> member states to adopt gender-responsive protection mechanisms specifically addressing the compounded vulnerability of women and girls from minority religious communities, including gender-sensitive asylum processing, dedicated shelter provisions and targeted anti-trafficking enforcement along displacement routes;</div>
+        <div class="wp-clause op"><strong>8. Proposes</strong> a multilateral peer-learning platform under OHCHR auspices through which member states share community-based awareness programme models, subject to independent evaluation against agreed minority rights benchmarks with publicly accessible results;</div>
+        <div class="wp-clause op"><strong>9. Invites</strong> member states identified by the Special Rapporteur as in systematic violation of minority religious rights to enter structured dialogue with OHCHR prior to any sanctions consideration, ensuring accountability with procedural fairness;</div>
+        <div class="wp-clause op"><strong>10. Decides</strong> to remain seized of this matter.</div>
+      </div>
+    </div>
+
+    <!-- TREATIES -->
+    <div id="page-treaties" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Bilateral & Trilateral Frameworks</div>
+        <div class="section-title">Treaty Frameworks</div>
+        <div class="section-desc">Lobbying tools. Present them as "frameworks France has prepared — want your input on the language." That framing gets you to yes faster than asking for a signature.</div>
+      </div>
+
+      <div class="treaty">
+        <div class="treaty-title">Treaty 1: Franco-German Protocol on Platform Accountability Standards <span class="tag tag-verbal" style="font-size:10px;margin-left:6px">Bilateral</span></div>
+        <div class="treaty-parties">France ↔ Germany</div>
+        <div class="treaty-body">France and Germany jointly develop operative language that internationalises NetzDG's 24-hour removal obligation and duty-of-care standard for religious minority incitement, submitted as a co-authored clause. Germany brings domestic legal precedent; France brings EU Digital Services Act architecture. Together they cover both continental and multilateral framing — no other bilateral pairing has that combination. Germany's incentive: co-authoring with France gives the model EU legitimacy that Germany acting alone cannot provide.</div>
+      </div>
+
+      <div class="treaty">
+        <div class="treaty-title">Treaty 2: France–New Zealand Digital Incitement Extension Compact <span class="tag tag-verbal" style="font-size:10px;margin-left:6px">Bilateral</span></div>
+        <div class="treaty-parties">France ↔ New Zealand</div>
+        <div class="treaty-body">France and New Zealand co-author operative language extending the Christchurch Call to cover religious minority-targeted incitement that falls below the terrorism threshold but demonstrably precedes physical violence — closing the gap the Call's current scope leaves open. New Zealand's incentive: the Christchurch Call is their defining foreign policy achievement and any multilateral instrument that builds on it advances NZ's international standing. France is offering co-authorship credit on exactly that extension.</div>
+      </div>
+
+      <div class="treaty">
+        <div class="treaty-title">Treaty 3: Nordic-French Burden-Sharing Compact <span class="tag tag-verbal" style="font-size:10px;margin-left:6px">Bilateral / Expandable</span></div>
+        <div class="treaty-parties">France ↔ Sweden (+ Denmark, Canada)</div>
+        <div class="treaty-body">France and Sweden establish a joint position paper committing Global North signatories to a proportional resettlement intake formula for displaced religious minorities, with Sweden's feminist foreign policy framework embedded in gender-responsive screening provisions. Sweden's incentive: France is giving Sweden the opportunity to operationalise its stated foreign policy priorities in a resolution clause with measurable targets — rather than leaving feminist foreign policy as an aspiration.</div>
+      </div>
+
+      <div class="treaty">
+        <div class="treaty-title">Treaty 4: Trilateral Framework on Inclusive Curriculum Reform <span class="tag tag-chit" style="font-size:10px;margin-left:6px">Trilateral</span></div>
+        <div class="treaty-parties">France ↔ South Africa ↔ Indonesia</div>
+        <div class="treaty-body">France, South Africa and Indonesia jointly develop the OHCHR model curriculum framework in OP 5 — each contributing one documented domestic programme as a case study. South Africa contributes post-apartheid TRC narrative reclamation; Indonesia contributes Pancasila civic education; France contributes the laïcité reform model and its failures as instructive counter-evidence. South Africa's incentive: co-authoring at UN level with France legitimises their post-apartheid model internationally. Indonesia's incentive: positions them as the authoritative Muslim-majority democracy on religious pluralism.</div>
+      </div>
+
+      <div class="treaty">
+        <div class="treaty-title">Treaty 5: France–Kenya–Nigeria Community Prevention Coalition <span class="tag tag-chit" style="font-size:10px;margin-left:6px">Trilateral</span></div>
+        <div class="treaty-parties">France ↔ Kenya ↔ Nigeria</div>
+        <div class="treaty-body">France, Kenya and Nigeria co-author OP 4 and OP 8, with Kenya's NCIC model and Nigeria's Plateau State peacebuilding experience as operational precedents, supported by French development assistance through AFD. The AFD offer is the key incentive — real technical assistance and funding for programme development is on the table. Both African states move from peripheral delegates to co-authors of the resolution's prevention architecture. That is a significant upgrade in their conference standing and in the diplomatic record.</div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div id="page-history" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Background & Context</div>
+        <div class="section-title">Historical Context</div>
+        <div class="section-desc">Read once, let it sit. You want to sound like you know this — not like you're reciting it.</div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Core framing</div>
+        <div class="block-title">This agenda is not about religion. It is about power.</div>
+        <div class="block-body">
+          <p>States deploy sectarian policy because it works as a control mechanism. It divides potential opposition along identity lines, makes minority communities economically precarious enough to be manageable, and manufactures popular legitimacy by framing exclusion as cultural protection. Myanmar didn't persecute the Rohingya because of a theological dispute. The military did it because the Rohingya were a convenient scapegoat at a moment of economic failure and political consolidation. Pakistan's blasphemy laws were introduced under Zia ul-Haq's military dictatorship in the 1980s to build a coalition between the army and religious hardliners — they were political instruments from day one and remain so now, deployed overwhelmingly against Ahmadis and Christians in property disputes that have nothing to do with religion.</p>
+          <p>France's credibility on this comes from history, not virtue. The Wars of Religion between 1562 and 1598 killed between two and four million people — roughly one in ten of the French population. The Edict of Nantes in 1598 was the first serious attempt by a European state to codify minority religious protection in law. Louis XIV revoked it in 1685 because it was politically inconvenient. 200,000 Huguenots left France within a decade. That sequence — protection codified, protection revoked, mass displacement — is the exact pattern this committee is examining.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Myanmar — know this cold</div>
+        <div class="block-title">The Rohingya: administrative erasure as the precondition for genocide</div>
+        <div class="block-body">
+          <p>The 1982 Citizenship Law is the structural root. It removed the Rohingya from Myanmar's list of 135 recognised ethnic groups, rendering an entire population stateless overnight without a single act of violence. No citizenship meant no access to higher education past a certain level, no right to own property, no right to marry or have children without government permission, no freedom of movement. That is what "sectarian policy as a mechanism of state authority" looks like before the violence starts.</p>
+          <p>The 2016–2017 military operations — described by the UN fact-finding mission as bearing the hallmarks of genocide — were the explosion at the end of forty years of structural pressure. 700,000 people fled to Bangladesh in weeks. Cox's Bazar is now the largest refugee camp in the world. Bangladesh, which never signed the 1951 Refugee Convention, has been carrying this alone for eight years with negligible international burden-sharing.</p>
+          <p>On the Facebook dimension: a UN investigator said Facebook played a determining role. Internal Facebook research leaked in 2021 showed the company knew its algorithm was amplifying coordinated anti-Rohingya content. They did not act because Myanmar was not a commercially significant market. That is the accountability gap. That is what OP 6 closes.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">India — handle carefully</div>
+        <div class="block-title">The CAA, the NRC, and why France's position is legally sound</div>
+        <div class="block-body">
+          <p>The Citizenship Amendment Act of 2019 offers expedited citizenship to persecuted religious minorities from Pakistan, Bangladesh and Afghanistan — but explicitly excludes Muslims. India's rationale is that Muslims cannot be persecuted minorities in Muslim-majority countries. The counter: Ahmadis in Pakistan are legally declared non-Muslims by the Pakistani state and face extreme persecution. Hazara Shia in Afghanistan face Taliban targeting. The CAA's exclusion is analytically wrong about who actually gets persecuted.</p>
+          <p>The NRC process in Assam left 1.9 million people — predominantly Muslims — facing potential statelessness because they could not produce documents proving their presence in India before 1971. The burden of proof structure mirrors the logic of Myanmar's 1982 law — not a violent act but an administrative one that produces the same result: a community stripped of legal standing. India will call it a domestic matter. Your answer: India ratified the ICCPR and Article 27 is a voluntarily assumed international obligation, not an external imposition.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">Motion 6 — your three anchors</div>
+        <div class="block-title">Rwanda, Northern Ireland, Indonesia — operational precedents</div>
+        <div class="block-body">
+          <p>Rwanda after 1994 made deliberate state choices to dismantle ethnic and religious markers from civic identity. Ethnicity was removed from national identity cards. Curricula were rewritten around shared nationhood. The gacaca courts kept accountability local. The result is not without critique, but mass identity-based violence receded. The lesson: states can choose integration over division, and when they do, the conditions for recurrence change.</p>
+          <p>Northern Ireland's Good Friday Agreement gave religious leaders formal roles in a peace architecture precisely because they held community trust that political institutions had destroyed. The lesson is not that religion solved the problem. The lesson is that bringing religious leadership inside governance structures removed their incentive to operate outside them.</p>
+          <p>Indonesia's Pancasila establishes five philosophical principles including belief in one God interpreted broadly enough to include Islam, Christianity, Hinduism, Buddhism and Confucianism. The Nahdlatul Ulama, with over 90 million members the world's largest Muslim organisation, has sustained formal dialogue with non-Muslim communities for decades. When any delegate argues that Motion 6 is a Western imposition, Indonesia is your counter-example from within the Islamic world. Use it every time.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-label">France's own record</div>
+        <div class="block-title">Laïcité: how to defend it without being defensive</div>
+        <div class="block-body">
+          <p>The 2004 law banning conspicuous religious symbols in French public schools and the 2010 face covering ban will come up. The defence: laïcité applies identically to the large cross, the kippa, the Sikh turban and the hijab — the same law, the same spaces, the same standard. It is institutional neutrality, not religious targeting. The 2010 law is more contested and France acknowledges the debate.</p>
+          <p>The line that matters: France does not strip citizenship based on religion. France does not deny legal registration to mosques or churches. France does not criminalise private religious observance. France does not create a two-tier citizenship regime where one religious community has fewer legal rights than another. That is the distinction between a secular state and a sectarian state. Draw it clearly and do not apologise for the first while condemning the second.</p>
+          <p>The hardest challenge: "France colonised Muslim populations for over a century — on what moral basis does France claim authority here?" Your answer: France does not claim moral authority. France cites legal obligation. These are norms the international community built together. France's colonial history is a matter of ongoing reckoning. Using it to deflect accountability for present-day persecution of Uyghurs is not a substantive argument. It is a distraction. Say this calmly. Do not raise your voice.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- INCOMING Qs -->
+    <div id="page-incoming" class="page">
+      <div class="section-header">
+        <div class="section-eyebrow">Defensive Prep</div>
+        <div class="section-title">Incoming Questions</div>
+        <div class="section-desc">The questions that will hurt if you're not ready. Practice the hard ones out loud at least once before you walk in.</div>
+      </div>
+
+      <div class="divider"><span class="tag tag-hard">Hard</span> Will hurt if you're not ready</div>
+
+      <div class="qa">
+        <div class="qa-from">Likely from: India, China, Russia, Iran</div>
+        <div class="qa-q">"France bans the hijab in schools and bars public servants from wearing religious symbols. How is France qualified to speak about religious discrimination?"</div>
+        <div class="qa-a">France's laïcité framework applies identically to the large cross, the kippa, the Sikh turban and the hijab — the same law, the same spaces, the same standard for everyone. It is institutional neutrality, not religious targeting. What this committee is examining is the use of religion as a mechanism of state authority to persecute specific communities — discriminatory citizenship laws, blasphemy codes applied exclusively against minorities, state-adjacent violence. France has none of those things. The distinction between a secular state and a sectarian state is not complicated. Conflating them is not a substantive argument.</div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-from">Likely from: China, Russia</div>
+        <div class="qa-q">"This agenda is a Western imposition. France colonised Muslim populations across Africa and the Middle East for over a century — on what moral basis does France claim authority here?"</div>
+        <div class="qa-a">France does not claim moral authority. France cites legal obligation. Every state in this room voluntarily ratified the ICCPR. Every state signed the UDHR. These are not French norms — they are norms the international community constructed together. France's colonial history is a matter of serious ongoing reckoning. Using it to deflect accountability for the present-day persecution of Uyghurs is not a substantive argument. It is a distraction.</div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-from">Likely from: Russia, China, India, Myanmar</div>
+        <div class="qa-q">"Article 2(7) of the UN Charter prohibits interference in domestic affairs. Why is France trying to override that?"</div>
+        <div class="qa-a">Article 2(7) has never been interpreted to place human rights violations beyond international scrutiny — it explicitly carves out matters falling under Chapter VII, and it has never been held to override voluntarily assumed treaty obligations. When a state ratifies the ICCPR it has already agreed that minority rights protection is an international obligation, not a domestic preference. Sovereignty is not a shield for violations of commitments a state has already made. If it were, the entire UN human rights architecture would be meaningless — and I do not believe that is what any delegation in this room is seriously proposing.</div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-from">Likely from: USA, Australia</div>
+        <div class="qa-q">"France's burden-sharing proposal would force states to accept more refugees than their capacity allows. Who determines the formula and what is the enforcement mechanism?"</div>
+        <div class="qa-a">The formula is proportional — weighted by GDP, existing intake capacity and geographic proximity. No state is asked to do something structurally impossible. Enforcement operates through UNHCR coordination, peer review and public reporting — not punitive sanctions. This is precisely how the Global Compact on Refugees already operates. France is not proposing mandatory quotas with penalties. France is proposing accountable commitments with transparent monitoring — which is the difference between a serious agreement and a statement of intent that everyone ignores.</div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-from">Likely from: developing states, African bloc</div>
+        <div class="qa-q">"France's working paper focuses heavily on digital frameworks. Most displaced minorities live in countries with limited digital access. Is France prioritising technology over material protection?"</div>
+        <div class="qa-a">France is not prioritising it — the working paper includes burden-sharing, resettlement, legal personhood and community protection clauses alongside the digital provisions. But the premise that digital incitement is a wealthy-country problem is factually wrong. The Rohingya genocide was accelerated on Facebook in a country where mobile data was cheap and Facebook was effectively the internet for most users. Mob violence in India, Ethiopia and Sri Lanka has been directly linked to WhatsApp content. The communities most affected by digital incitement are often the ones with the least regulatory infrastructure to respond. That gap is what France is addressing.</div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-from">Likely from: Iran, Saudi Arabia, Pakistan</div>
+        <div class="qa-q">"Blasphemy laws protect religious communities from genuine harm. Why is France treating the protection of religious sentiment as a human rights violation?"</div>
+        <div class="qa-a">France is not opposing laws that protect communities from targeted harassment or incitement. France's concern is with blasphemy laws that criminalise religious dissent, conversion or theological disagreement, and that are deployed overwhelmingly against minority communities rather than to protect them. In Pakistan, the blasphemy law has been used to justify mob killings of Ahmadis and Christians on the basis of accusations that require no evidence to trigger arrest. That is not the protection of religious sentiment. That is the weaponisation of legal process against minorities who have no political power to resist it. France is happy to argue this clause by clause.</div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-from">Likely from: Myanmar, possibly China</div>
+        <div class="qa-q">"The UN fact-finding mission on Myanmar was politically motivated. Its findings are not accepted by our government."</div>
+        <div class="qa-a">The Independent International Fact-Finding Mission was mandated by this Council, conducted over 875 survivor and witness interviews, and produced findings corroborated by Médecins Sans Frontières, Amnesty International, Human Rights Watch and independent satellite imagery analysis of destroyed villages. The question before this committee is not whether Myanmar accepts the findings. The question is whether this committee accepts documented evidence from its own mandated investigative body. France does.</div>
+      </div>
+
+      <div class="divider"><span class="tag tag-med">Medium</span> Manageable with the right framing</div>
+
+      <div class="qa">
+        <div class="qa-from">Any delegation</div>
+        <div class="qa-q">"Why is France's working paper a solo paper? Why should the committee prioritise it over a more collaborative document?"</div>
+        <div class="qa-a">It is a solo paper at this stage because France wanted to table something with substantive positions rather than lowest-common-denominator language. Every operative clause has a specific mechanism, a timeline or a monitoring provision. France has been in bilateral discussion with multiple delegations throughout this session. Co-sponsorship of a paper with real content is more valuable to this committee than co-authorship of a paper that says nothing. The paper is open to co-sponsors and France welcomes engagement on specific clauses.</div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-from">Russia, China</div>
+        <div class="qa-q">"A Special Rapporteur mandate will be used selectively against developing states while Western violations are ignored."</div>
+        <div class="qa-a">Selective application is a legitimate systemic concern about the human rights architecture and France does not dismiss it. It is precisely why France's working paper proposes mandatory reporting mechanisms rather than discretionary ones — the same standards apply to every member state including France. If Russia believes France is in violation of minority rights obligations, Russia is welcome to make that case to the Special Rapporteur. France will engage with it. What France will not accept is using the risk of selective application as a reason to maintain no accountability mechanism at all.</div>
+      </div>
+
+      <div class="divider"><span class="tag tag-soft">Soft</span> Easy — but have a clean answer ready</div>
+
+      <div class="qa">
+        <div class="qa-from">General</div>
+        <div class="qa-q">"How does France define 'displaced minority' for the purposes of the working paper?"</div>
+        <div class="qa-a">France proposes a definition covering any person belonging to a minority religious community who has been forcibly displaced from their habitual residence as a direct or indirect consequence of state-sanctioned sectarian policy — including discriminatory legislation, state-adjacent violence, or systematic denial of legal rights on the basis of religious identity. This is deliberately broader than the 1951 Convention's definition to capture people displaced by structural persecution sustained over years rather than only discrete acts of violence. That is the category current frameworks most inadequately protect.</div>
+      </div>
+
+      <div class="qa">
+        <div class="qa-from">General</div>
+        <div class="qa-q">"What is France's proposed funding mechanism for community-based awareness programmes?"</div>
+        <div class="qa-a">A voluntary fund under OHCHR coordination, modelled on the UN Voluntary Fund for Victims of Torture — assessed contributions from member states based on GDP and existing development aid commitments. France has indicated it would channel bilateral support through AFD, the French development agency, for technical assistance in African partner states. The multilateral fund would be subject to independent audit and evaluated against the minority rights benchmarks established in OP 8.</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function switchPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelectorAll('.mob-tab').forEach(m => m.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  function copyEl(id, btn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = prev, 1500);
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = prev, 1500);
+    });
+  }
+</script>
+
+</body>
+</html>
